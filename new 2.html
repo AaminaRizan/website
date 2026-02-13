@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <title>Sign Up</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ffd6e0, #ffe5b4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-container {
+            background: #fff0f5;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+            border: 2px solid gold;
+        }
+
+        h2 {
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid gold;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button {
+            background: gold;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff69b4;
+            color: white;
+        }
+
+        a {
+            color: #ff69b4;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .success {
+            color: green;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: #ff69b4;
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .logout-btn:hover {
+            background: gold;
+            color: white;
+        } button {
+      font-size: 20px;
+      background-color: #e6b2b5;
+      color: #A2860B;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .handbag-icon { position: fixed; top: 10px; right: 60px; }
+    .search-icon { position: fixed; top: 10px; right: 120px; }
+    .menu-icon { position: fixed; top: 10px; left: 60px; }
+    .login-icon { position: fixed; top: 10px; left: 120px; }
+
+    .cart-count {
+      background: red;
+      color: white;
+      border-radius: 50%;
+      padding: 4px 8px;
+      font-size: 12px;
+      position: absolute;
+      top: -5px;
+      right: -10px;
+    }
+
+    .menu {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background-color: #fffaf0;
+      padding-top: 60px;
+      transition: left 0.5s ease;
+      z-index: 999;
+      overflow-y: auto;
+    }
+
+    .menu.active { left: 0; }
+
+    .menu ul {
+      list-style: none;
+      padding: 50px 30px 30px;
+    }
+
+    .menu ul li {
+      padding: 15px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .menu ul li a {
+      color: #333;
+      text-decoration: none;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+    }
+
+    .menu ul li a:hover {
+      background-color: #f0f0f0;
+      color: #d9a6f2;
+    }
+		
+    </style>
+</head>
+<body>
+<div class="banner">
+        
+       
+        <button class="handbag-icon">
+            <i class="fas fa-shopping-bag"></i>
+        </button>
+        
+        <button class="menu-icon">
+            <i class="fas fa-bars"></i>
+        </button>
+        <button class="login-icon">
+            <i class="fas fa-user"></i>
+        </button>
+    </div>
+
+ 
+    
+   <div class="menu" id="menu">
+  <ul>
+    <li><a href="file:///C:/Users/SKY/Pictures/e233270%20wdd/new%201.html">Home</a></li>
+    <li><a href="file:///C:/Users/SKY/Pictures/e233270%20wdd/women.html">Women wear</a></li>
+    <li><a href="file:///C:/Users/SKY/Pictures/e233270%20wdd/male.html">Men wear</a></li>
+    <li><a href="file:///C:/Users/SKY/Pictures/e233270%20wdd/new%202.html">Login</a></li>
+  </ul>
+</div>
+    <div class="form-container">
+        <h2>Create Your Account</h2>
+        <?php if (!empty($_GET['error'])): ?>
+            <p class="error"><?php echo htmlspecialchars($_GET['error']); ?></p>
+        <?php endif; ?>
+
+        <form action="new3.php" method="POST">
+            <label>Full Name:</label><br>
+            <input type="text" name="fullname" required><br>
+
+            <label>Username:</label><br>
+            <input type="text" name="username" required><br>
+
+            <label>Email:</label><br>
+            <input type="email" name="email" required><br>
+
+            <label>Phone:</label><br>
+            <input type="text" name="phone"><br>
+
+            <label>Password:</label><br>
+            <input type="password" name="password" required><br>
+
+            <label>Confirm Password:</label><br>
+            <input type="password" name="confirm_password" required><br>
+
+            <button type="submit">Sign Up</button>
+        </form>
+    </div>
+	<script>
+	document.addEventListener("DOMContentLoaded", () => {
+   
+    const menuButton = document.querySelector('.menu-icon');
+    const menu = document.getElementById('menu');
+
+    if (menuButton && menu) {
+        menuButton.addEventListener('click', () => {
+            menu.classList.toggle('active'); // Toggle 'active' class
+        });
+
+        
+        document.addEventListener('click', (event) => {
+            if (!menu.contains(event.target) && !menuButton.contains(event.target)) {
+                menu.classList.remove('active');
+            }
+        });
+    }
+
+    
+    const shopButton = document.querySelector('.shop-button');
+    if (shopButton) {
+        shopButton.addEventListener('click', () => {
+            alert("Redirecting to New Collection...");
+            // window.location.href = "/collections/july-collection";
+        });
+    }
+
+    
+    const carousel = document.getElementById('carousel');
+    const scrollLeftBtn = document.getElementById('scrollLeft');
+    const scrollRightBtn = document.getElementById('scrollRight');
+
+    if (carousel && scrollLeftBtn && scrollRightBtn) {
+        scrollLeftBtn.addEventListener('click', () => {
+            carousel.scrollBy({ left: -300, behavior: 'smooth' });
+        });
+
+        scrollRightBtn.addEventListener('click', () => {
+            carousel.scrollBy({ left: 300, behavior: 'smooth' });
+        });
+    }
+});
+
+
+
+
+	</script>
+</body>
+</html>
+
+

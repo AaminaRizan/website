@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styles */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-image: linear-gradient(90deg, #f0cee0 0%, #db9fb6 100%);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Banner Styles */
+.banner {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #e6b2b5;
+    border-bottom: 2px solid #A2860B;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.site-name {
+    margin: 0;
+    font-size: 24px;
+    color: #A2860B;
+    text-align: center;
+    width: 100%;
+    font-family: 'Celinda', sans-serif;
+    font-weight: 400;
+}
+
+button {
+    font-size: 20px;
+    background-color: #e6b2b5;
+    color: #A2860B;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+
+.handbag-icon {
+    position: fixed;
+    top: 10px;
+    right: 60px;
+}
+
+.search-icon {
+    position: fixed;
+    top: 10px;
+    right: 120px;
+}
+
+.menu-icon {
+    position: fixed;
+    top: 10px;
+    left: 60px;
+}
+
+.login-icon {
+    position: fixed;
+    top: 10px;
+    left: 120px;
+}
+
+/* Menu Styles */
+.menu {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: #fffaf0;
+    display: block;
+    padding-top: 60px;
+    transition: left 0.5s ease;
+    z-index: 999;
+    overflow-y: auto;
+}
+
+.menu::-webkit-scrollbar {
+    width: 8px;
+}
+
+.menu::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+
+.menu::-webkit-scrollbar-thumb {
+    background: #d9a6f2;
+    border-radius: 10px;
+}
+
+.menu::-webkit-scrollbar-thumb:hover {
+    background: #000000;
+}
+
+.menu ul li img {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+    vertical-align: middle;
+}
+
+.menu.active {
+    left: 0;
+}
+
+.menu ul {
+    list-style: none;
+    padding: 0 30px;
+    text-align: left;
+    padding-top: 50px;
+}
+
+.menu ul li {
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.menu ul li a {
+    color: #333;
+    text-decoration: none;
+    font-size: 24px;
+    display: block;
+    padding: 5px 10px;
+}
+
+.menu ul li a:hover {
+    background-color: #f0f0f0;
+    color: #d9a6f2;
+}
+
+.menu ul li:last-child {
+    border-bottom: none;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(to bottom, #db9fb6, white);
+    color: white;
+    text-align: center;
+    padding: 200px 50px;
+}
+
+.hero-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.headline {
+    font-size: 64px;
+    margin: 30px 0 10px;
+    font-weight: bold;
+}
+
+.velvetvogue {
+    color: #CB8F0B;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #A2860B;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+}
+
+.mastercard-logo {
+    max-height: 80px;
+}
+
+.shop-button {
+    background-color: #e6b2b5;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.shop-button:hover {
+    background-color: #CB8F0B;
+}
+
+
+.sale__grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    width: 100%;
+    padding: 50px;
+    justify-content: center;
+}
+
+.sale__card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 450px;
+    background-color: #e586b7; 
+}
+
+
+.sale__card:not(:empty)::before {
+    content: "";
+    position: absolute;
+    height: 150%;
+    width: 100%;
+    top: 100%;
+    left: 0;
+    background-color: rgba(199, 21, 133, 0.5);
+    transition: top 0.5s ease;
+    z-index: 0;
+}
+
+.sale__card:hover::before {
+    top: 0;
+}
+
+
+.sale__content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-top: auto;
+    margin-bottom: 30px;
+}
+
+
+.sale__grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    width: 100%;
+    padding: 50px;
+    justify-content: center;
+}
+
+
+.sale__btn {
+    background-color: #F08080;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+}
+
+.sale__card:hover .sale__btn {
+    color: #000;
+    background-color: #ddd;
+}

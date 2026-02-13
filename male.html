@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Velvet Vogue – Casual Wear</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      background-image: linear-gradient(90deg, #f0cee0 0%, #db9fb6 100%);
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .banner {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: #e6b2b5;
+      border-bottom: 2px solid #A2860B;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .site-name {
+      font-size: 24px;
+      color: #A2860B;
+      text-align: center;
+      width: 100%;
+      font-weight: 700;
+    }
+
+    button {
+      font-size: 20px;
+      background-color: #e6b2b5;
+      color: #A2860B;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .handbag-icon { position: fixed; top: 10px; right: 60px; }
+    .search-icon { position: fixed; top: 10px; right: 120px; }
+    .menu-icon { position: fixed; top: 10px; left: 60px; }
+    .login-icon { position: fixed; top: 10px; left: 120px; }
+
+    .cart-count {
+      background: red;
+      color: white;
+      border-radius: 50%;
+      padding: 4px 8px;
+      font-size: 12px;
+      position: absolute;
+      top: -5px;
+      right: -10px;
+    }
+
+    .menu {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background-color: #fffaf0;
+      padding-top: 60px;
+      transition: left 0.5s ease;
+      z-index: 999;
+      overflow-y: auto;
+    }
+
+    .menu.active { left: 0; }
+
+    .menu ul {
+      list-style: none;
+      padding: 50px 30px 30px;
+    }
+
+    .menu ul li {
+      padding: 15px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .menu ul li a {
+      color: #333;
+      text-decoration: none;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+    }
+
+    .menu ul li a:hover {
+      background-color: #f0f0f0;
+      color: #d9a6f2;
+    }
+
+    main {
+      display: flex;
+      gap: 20px;
+      padding: 100px 30px 30px;
+    }
+
+    .filters {
+      width: 220px;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      color: #000;
+    }
+
+    .filters h2, .filters h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .filters label {
+      display: block;
+      margin-top: 5px;
+    }
+
+    .product-list { flex: 1; }
+
+    .products-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: flex-start;
+    }
+
+    .product-card {
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      color: #000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      width: 200px;
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .swatches { margin: 10px 0; }
+
+    .swatch {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      margin-right: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .swatch.black { background: black; }
+    .swatch.pink { background: pink; }
+    .swatch.white { background: white; border: 1px solid #aaa; }
+    .swatch.blue { background: royalblue; }
+    .swatch.green { background: seagreen; }
+    .swatch.beige { background: burlywood; }
+    .swatch.navy { background: navy; }
+    .swatch.gray { background: gray; }
+    .swatch.red { background: red; }
+
+    .cart-btn {
+      margin-top: 10px;
+      background-color: #000;
+      color: #fff;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .pagination {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .page-btn {
+      padding: 8px 12px;
+      margin: 0 5px;
+      border: 1px solid #000;
+      background-color: #fff;
+      cursor: pointer;
+    }
+
+    .page-btn.active,
+    .page-btn:hover {
+      background-color: #000;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+
+<div class="banner">
+  <h1 class="site-name"><b>VELVET VOGUE</b></h1>
+  <button class="handbag-icon">
+    <i class="fas fa-shopping-bag"></i>
+    <span class="cart-count">0</span>
+  </button>
+  
+  <button class="menu-icon"><i class="fas fa-bars"></i></button>
+  <button class="login-icon"><i class="fas fa-user"></i></button>
+</div>
+
+
+<div class="menu" id="menu">
+  <ul>
+    <li><a href="file:///C:/Users/SKY/Pictures/e233270%20wdd/new%201.html">Home</a></li>
+    <li><a href="file:///C:/Users/SKY/Pictures/e233270%20wdd/women.html">Women wear</a></li>
+    <li><a href="file:///C:/Users/SKY/Pictures/e233270%20wdd/male.html">Men wear</a></li>
+    <li><a href="file:///C:/Users/SKY/Pictures/e233270%20wdd/new%202.html">Login</a></li>
+  </ul>
+</div>
+
+<main>
+  <aside class="filters">
+    <h2>Filters</h2>
+    <h3>Product Type</h3>
+    <label><input type="checkbox" class="filter" data-filter-type="type" value="top"> Top</label>
+    <label><input type="checkbox" class="filter" data-filter-type="type" value="pant"> Pant</label>
+
+    <h3>Size</h3>
+    <label><input type="checkbox" class="filter" data-filter-type="size" value="s"> S</label>
+    <label><input type="checkbox" class="filter" data-filter-type="size" value="m"> M</label>
+    <label><input type="checkbox" class="filter" data-filter-type="size" value="l"> L</label>
+  </aside>
+
+  <section class="product-list">
+    <h2>Men – Casual Wear</h2>
+    <div class="products-grid">
+      
+<div class="product-card" data-type="pant" data-size="M" data-page="1">
+  <img src="Screenshot 2025-08-08 205154.png" alt="Black Street Pant" />
+  <h3>Black Street Pant</h3>
+  <p>Rs 3,690.00</p>
+  <button class="cart-btn add-to-cart" data-name="Black Street Pant" data-price="3690">Add to Cart</button>
+</div>
+
+<div class="product-card" data-type="pant" data-size="S" data-page="1">
+  <img src="Screenshot 2025-08-08 205314.png" alt="White Street Pant" />
+  <h3>White Street Pant</h3>
+  <p>Rs 3,450.00</p>
+  <button class="cart-btn add-to-cart" data-name="White Street Pant" data-price="3450">Add to Cart</button>
+</div>
+
+<div class="product-card" data-type="top" data-size="L" data-page="1">
+  <img src="Screenshot 2025-08-08 205429.png" alt="T-shirt" />
+  <h3>T-shirt</h3>
+  <p>Rs 2,950.00</p>
+  <button class="cart-btn add-to-cart" data-name="Cropped Top" data-price="2950">Add to Cart</button>
+</div>
+
+
+
+
+<div class="product-card" data-type="pant" data-size="L" data-page="2">
+  <img src="Screenshot 2025-08-08 205530.png" alt="Beige Cargo Pant" />
+  <h3>Beige Cargo Pant</h3>
+  <p>Rs 3,600.00</p>
+  <button class="cart-btn add-to-cart" data-name="Beige Cargo Pant" data-price="3600">Add to Cart</button>
+</div>
+
+<div class="product-card" data-type="top" data-size="M" data-page="2">
+  <img src="Screenshot 2025-08-08 205655.png" alt="Plain White Tee" />
+  <h3>Plain White Tee</h3>
+  <p>Rs 2,300.00</p>
+  <button class="cart-btn add-to-cart" data-name="Plain White Tee" data-price="2300">Add to Cart</button>
+</div>
+
+<div class="product-card" data-type="pant" data-size="S" data-page="2">
+  <img src="Screenshot 2025-08-08 205757.png" alt="Grey Track Pant" />
+  <h3>Grey Track Pant</h3>
+  <p>Rs 2,990.00</p>
+  <button class="cart-btn add-to-cart" data-name="Grey Track Pant" data-price="2990">Add to Cart</button>
+</div>
+
+
+
+
+    <div class="pagination">
+      <button class="page-btn" data-page="1">1</button>
+      <button class="page-btn" data-page="2">2</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const menuButton = document.querySelector('.menu-icon');
+    const menu = document.getElementById('menu');
+    const cartIcon = document.querySelector('.cart-count');
+    let cart = [];
+
+    
+    menuButton.addEventListener('click', () => {
+      menu.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target) && !menuButton.contains(event.target)) {
+        menu.classList.remove('active');
+      }
+    });
+
+   
+    const checkboxes = document.querySelectorAll('.filter');
+    const productCards = document.querySelectorAll('.product-card');
+    const pageButtons = document.querySelectorAll('.page-btn');
+
+    const filterProducts = () => {
+      const selected = { type: [], size: [] };
+      checkboxes.forEach(cb => cb.checked && selected[cb.dataset.filterType].push(cb.value));
+      const activePage = document.querySelector('.page-btn.active')?.dataset.page || "1";
+
+      productCards.forEach(card => {
+        const matchType = !selected.type.length || selected.type.includes(card.dataset.type);
+        const matchSize = !selected.size.length || selected.size.includes(card.dataset.size);
+        const matchPage = card.dataset.page === activePage;
+        card.style.display = (matchType && matchSize && matchPage) ? 'block' : 'none';
+      });
+    };
+
+    checkboxes.forEach(cb => cb.addEventListener('change', filterProducts));
+    pageButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        pageButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterProducts();
+      });
+    });
+
+    pageButtons[0].click();
+
+    
+    const savedCart = localStorage.getItem("cart");
+    if (savedCart) {
+      cart = JSON.parse(savedCart);
+      updateCartIcon();
+    }
+
+    
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+      button.addEventListener('click', () => {
+        const name = button.getAttribute('data-name');
+        const price = parseFloat(button.getAttribute('data-price'));
+
+        const existingItem = cart.find(item => item.name === name);
+        if (existingItem) {
+          existingItem.quantity++;
+        } else {
+          cart.push({ name, price, quantity: 1 });
+        }
+
+        alert(`${name} added to cart!`);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartIcon();
+      });
+    });
+
+    function updateCartIcon() {
+      const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartIcon.textContent = cartCount;
+    }
+  });
+ document.getElementById("searchbtn").addEventListener("click", function () {
+    let filter = document.getElementById("searchbar").value.toLowerCase();
+    let products = document.querySelectorAll(".product-card"); // Replace with your product container class
+
+    products.forEach(function (product) {
+        let name = product.querySelector(".add-to-cart").getAttribute("data-name").toLowerCase();
+        if (name.includes(filter)) {
+            product.style.display = "";
+        } else {
+            product.style.display = "none";
+        }
+    });
+});
+
+</script>
+
+</body>
+</html>

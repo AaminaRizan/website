@@ -1,0 +1,99 @@
+/* Reset & base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #f8f8f8;
+  padding: 20px;
+}
+
+/* Layout */
+main {
+  display: flex;
+  gap: 20px;
+}
+
+/* Sidebar Filters */
+.filters {
+  width: 220px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.filters h2 {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+}
+
+.filters h3 {
+  margin-top: 15px;
+  font-size: 1.1rem;
+}
+
+.filters label {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Product List Section */
+.product-list {
+  flex: 1;
+}
+
+.product-list h2 {
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+/* Product Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Product Cards */
+.product-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.product-card h3 {
+  font-size: 1rem;
+  margin: 10px 0;
+  color: #333;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #222;
+}
+
+.status.in-stock {
+  color: green;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
